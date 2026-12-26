@@ -1,9 +1,13 @@
 # GreyValley en 3 minutos
 
-> Borrador · 2026-10-05, actualizado 2026-10-13 y 2026-10-22 · Describe lo que existe hoy, no promete rendimientos. No es asesoría legal ni financiera.
+> Borrador · 2026-10-05, actualizado 2026-10-13, 2026-10-22 y 2026-12-26 · Describe lo que existe hoy, no promete rendimientos. No es asesoría legal ni financiera.
 
 ## Qué es
 GreyValley es una **interfaz de código abierto** para protocolos desplegados en Internet Computer. Operas con **tu propia wallet**: tú firmas cada acción y los activos los controlan contratos públicos, no GreyValley. El eje es **ckUSDC**, un dólar digital.
+
+> ⚠️ **Corrección (2026-12-26).** El repositorio de código de GreyValley es privado hoy. Lo público es esta
+> documentación, las interfaces de los contratos y los hashes de los módulos desplegados (verificables con
+> `dfx canister info`). «Código abierto» describe la intención, no el estado actual.
 
 ## Qué puedes hacer (la app simplificada, `/app`)
 | Función | Qué hace | Cómo funciona |
@@ -18,6 +22,12 @@ GreyValley es una **interfaz de código abierto** para protocolos desplegados en
 | **Enviar y retirar** | Mover activos a otra wallet o a Ethereum | ckETH y ckUSDC se pueden retirar a una wallet EVM |
 
 Antes de cada firma hay un **resumen en lenguaje simple** (qué autorizas, qué riesgos existen y quién puede cambiar qué).
+
+> **Actualización (2026-12-26).** La ruta por ICPSwap está en pausa desde el 2026-12-02 (ICPSwap quedó en solo
+> retiro), así que hoy los swaps van solo por los pools de GreyValley. **Pedir** también acepta ICP como garantía.
+> Nuevo en Portfolio: **Otras cadenas**, para traer y enviar BTC, SOL y ETH con los minters de DFINITY. Nuevo en el
+> corredor: depositar USDC desde Ethereum directo a una posición del corredor CLP/USD. **Enviar y retirar:** además
+> de ckETH y ckUSDC, ckLINK y ckEURC también se pueden retirar a Ethereum, con la comisión del bridge.
 
 **Precios.** Vienen del oráculo de GreyValley: el XRC de Internet Computer para ICP, BTC y ETH; CoinGecko para LINK; mindicador.cl, con un respaldo, para CLP y EUR. Cada contrato que usa un precio (Prestar y Pedir, los pools de GreyValley, el CDP) revisa la antigüedad del precio de ese activo y no opera con uno de más de 25 minutos: primero le pide al oráculo uno nuevo. En esta etapa de pruebas, el oráculo refresca solo cada algunas horas y a pedido de las operaciones, para gastar menos (desde 2026-10-19).
 

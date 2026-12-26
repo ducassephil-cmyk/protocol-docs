@@ -16,6 +16,15 @@
 > **Lend** activo y sin KYC, la comisión de 0,22 % por enrutar a ICPSwap, las comisiones de socios y las órdenes
 > Límite/Auto. Ver **§13**.
 
+> ⚠️ **Estado al 2026-12-26 (verificado en cadena).** Lo esencial no cambió: sin usuarios externos, sin fondos de
+> terceros, sin PXRM vendido, un solo controller y ninguna entidad operativa. Desde el 2026-10-22: Lend sigue activo
+> (solo con fondos del founder; acepta ICP como garantía; tope de deuda de 50 ckUSDC por tipo de garantía); la ruta
+> por ICPSwap está en pausa desde el 2026-12-02 (ICPSwap quedó en solo retiro), así que la comisión de 0,22 % no se
+> cobra; hay depósitos desde Ethereum al corredor CLP/USD (solo el lado ckUSDC) y retiros a Ethereum vía
+> `bridge_canister`, con comisión. El corredor fiat sigue apagado. **Corrección:** los flags `bridge` y `vusdMint` del
+> backend son informativos; el corredor fiat lo detiene la gobernanza (`is_operational = false`) y el CDP siguió
+> abierto, con topes desde el 2026-12-23. Ver **§13.1**.
+
 ---
 
 ## 1. Marco Regulatorio Chile — Lo que aplica a GreyValley
@@ -274,6 +283,11 @@ CMF puede ignorar un argumento técnico pero no puede ignorar un patrón de comu
 ### Los tres pilares del argumento "Software Público"
 
 **Pilar 1 — Open source:** el código de los canisters de GreyValley es público en GitHub. Cualquier desarrollador puede auditarlo, forkear el protocolo o desplegar su propia instancia.
+
+> ⚠️ **Corrección (2026-12-26).** Hoy el repositorio de código de GreyValley es **privado**. Lo público es esta
+> documentación, las interfaces de los canisters y los hashes de los módulos desplegados (verificables con
+> `dfx canister info`). Hasta que el código se publique, el Pilar 1 y la frase «interfaz de código abierto» de arriba
+> describen una intención, no el estado actual, y no deben usarse ante la CMF.
 
 **Pilar 2 — Sin discrecionalidad:** una vez activado el governance canister (§5), ningún humano puede cambiar unilateralmente el comportamiento del protocolo con respecto a los fondos de usuarios. El upgrade requiere voto de la comunidad + timelock 48h.
 
@@ -559,6 +573,11 @@ Timeline mínimo antes de ir a producción con fondos de terceros:
 > ⚠️ **CORREGIDO 2026-10-05 (estado verificado en cadena).** Lo que sigue describe el estado del 2026-09-29 y ya no es completo. Desde el 2026-09-30 el canister `governance` tiene en el código y desplegado un motor de propuestas con `propose`, `vote`, `finalize` y `execute`, con quórum, umbral de aprobación y timelock por categoría. **Todavía no gobierna nada real:** su estado es `Sandbox`, no existen propuestas, los canisters que custodian fondos de usuarios tienen un único controller (el principal del founder) y el canister `multisig` está desplegado con un solo firmante y umbral 1, sin activar. En consecuencia, **el control unilateral del founder sobre las actualizaciones de código y los movimientos de fondos sigue vigente hoy**; lo que cambió es que ahora existe el mecanismo para quitarlo. Activarlo (transferir el control de los canisters al governance o al multisig con más de un firmante) sigue pendiente. El texto original se conserva debajo como registro histórico.
 >
 > ⚠️ **Corrección real (2026-10-08, verificado con `dfx canister info`).** La frase de arriba "un único controller (el principal del founder)" no era exacta: 16 canisters (entre ellos `amm`, `fee_splitter`, `bridge`, `bridge_canister`, `cdp`, `staking-vault`, `liquidity-pool`, `vusd_ledger` y el ledger de PXRM) tenían además como controller la antigua wallet de cycles de dfx (`vdwwt-iaaaa-aaaah-quydq-cai`), también del founder. El 2026-10-08 se quitó de todos: hoy cada canister tiene **un solo controller**, el principal del founder. Excepción: el ledger viejo de PXRM `5zqoe…`, reemplazado en agosto de 2026, tiene como controller a `y76ov…` (verificado el 2026-10-13). El riesgo de fondo no cambia: el control unilateral sigue vigente hasta activar el multisig con más de un firmante o la gobernanza.
+>
+> ⚠️ **Estado al 2026-12-26 (verificado en cadena).** Sin cambios de fondo. `governance` sigue en `Sandbox`, con
+> `is_operational = false`; tiene una propuesta de prueba (#0, categoría RiskParams) en estado `Voting` desde octubre,
+> nunca ejecutada. `multisig`: 1 firmante, umbral 1, sin propuestas. 28 de 29 canisters tienen un solo controller (el
+> principal del founder); el ledger viejo de PXRM sigue con `y76ov…`. El control unilateral del founder sigue vigente.
 
 **Lo que dice la spec** (`GREYVALLEY_REGULATORY.md §5`, `INSTRUCCIONES_FOUNDER.md §13.5`):
 > "Propuesta on-chain + quórum de PXRM stakers + timelock 48h"
@@ -790,6 +809,40 @@ La existencia de SFA-Sandbox y el cumplimiento FAPI 2.0 de Koywe **fortalece el 
 si cobrar una comisión por enrutar a un DEX de terceros exige algún registro; cómo facturar y tributar las comisiones
 de socios; y qué proceso AML/KYC corresponde sin un socio fiat que lo haga.
 
+### 13.1 Actualización al 2026-12-26
+
+> Agregado 2026-12-26, verificado en cadena (consultas anónimas y `dfx canister info`). La tabla de arriba queda como
+> registro del 2026-10-22. No es asesoría legal.
+
+| Tema | Estado al 2026-12-26 |
+|---|---|
+| Entidades | Sin cambios (declarado por el founder) |
+| Usuarios y fondos de terceros | Ninguno en los contratos que guardan fondos: Lend (solo el founder), staking de PXRM (solo la posición propia del protocolo), CDP (0 abiertos), bóvedas (vacías), órdenes Límite (0) y corredor (vacío). Todos los productos son permissionless y sin KYC: nada impide que entre un tercero |
+| Lend | Activo, solo con fondos del founder y montos chicos; deuda incobrable 0. Acepta ICP como garantía (250 % para pedir, liquidación bajo 160 %). Tope de deuda de 50 ckUSDC por tipo de garantía. APR máximo ≈ 40 % con el pool al 100 % de uso. Dejó de operar entre mediados de noviembre y el 2026-12-21 por falta de cycles |
+| Ruta ICPSwap | En pausa desde el 2026-12-02: ICPSwap quedó en solo retiro tras un incidente propio. Mientras tanto la comisión de 0,22 % no se cobra y los swaps van solo por los pools de GreyValley, con muy poca liquidez |
+| Ethereum | Nuevo: depósito de USDC desde Ethereum directo a una posición del corredor CLP/USD (solo el lado ckUSDC, con el minter de DFINITY), y retiros de ckUSDC, ckETH, ckLINK y ckEURC a Ethereum vía `bridge_canister`, con comisión (el mayor entre 0,33 % y un piso que cubre el gas). Probados con montos chicos |
+| Otras cadenas | Nuevo: traer y enviar BTC, SOL y ETH con los minters de DFINITY; GreyValley es solo la interfaz |
+| Corredor fiat y sCLP | Apagados; sin socio fiat |
+| Flags del backend | `bridge = true`, `vusdMint = false`. ⚠️ **Corrección:** las filas «Corredor fiat y sCLP: apagados (`bridge = false`)» y «vUSD: mint apagado (`vusdMint = false`)» de la tabla de arriba atribuían el apagado a esos flags. Los dos son informativos: ningún contrato los consulta. El corredor fiat lo detiene el canister `governance` (`is_operational = false`). El CDP siguió abierto y solo lo usó el founder; desde el 2026-12-23 el colateral nuevo tiene topes (ICP hasta 200 ICP en total, PXRM bloqueado; ckBTC y ckETH sin tope a esta fecha) y hoy hay 0 CDPs abiertos |
+| Comunicación | Banner en el sitio: «Beta pública: usa montos chicos. Los contratos aún no tienen auditoría externa.». Cuenta de Instagram desde octubre. Sin lanzamiento público anunciado |
+| App móvil | App iOS en desarrollo, no distribuida |
+| Control | Sin cambios (ver §11.3) |
+| Auditoría | Sin auditoría externa. Revisión interna de seguridad el 2026-12-24, con arreglos desplegados |
+
+**Riesgos nuevos o que crecieron:**
+
+| Riesgo | Severidad | Mitigante | Estado |
+|---|---|---|---|
+| Comunicación pública (banner de beta, Instagram) con productos permissionless y sin KYC | 🔴 Alto | Montos chicos; topes de deuda y de colateral | Sin fondos de terceros a la fecha |
+| Tasa de Lend: APR máximo ≈ 40 % con el pool al 100 % de uso | 🟡 Medio | Curva ajustable (`setInterestCurve`); con ≈ 80 % de uso el APR es ≈ 8 % | Sin contrastar con la tasa máxima convencional (Ley 18.010) |
+| Custodia temporal en `bridge_canister` al retirar a Ethereum, y comisión de GreyValley | 🟡 Medio | Reembolso si la orden falla | Activo; sin entidad que facture |
+| Dependencia de cycles: caídas del oráculo y de Lend | 🟡 Medio | Recarga manual | Sin alerta automática |
+| Dependencia de terceros (ICPSwap en solo retiro) | 🟢 Bajo hoy | Ruta en pausa | — |
+
+**Preguntas nuevas para el abogado:** si la tasa máxima convencional aplica a préstamos en ckUSDC y con qué tramo; si
+cobrar una comisión por retirar a Ethereum a través de un contrato propio exige algún registro; y si un banner de beta
+pública y las redes sociales ya cuentan como oferta al público para Lend y el CDP.
+
 ---
 
-*GreyValley Regulatory Reference | Actualizado: 2026-10-22 (estado al inicio, §5, §6, §7 y nueva §13) · 2026-10-13 (entidad Pegasus SpA; §11.3: ledger viejo de PXRM) · 2026-10-08 (§11.3: controllers) · 2026-10-05 (§11.3 y entidad) | Próxima revisión: antes de aplicación sandbox CMF*
+*GreyValley Regulatory Reference | Actualizado: 2026-12-26 (estado al inicio, §8, §11.3 y nueva §13.1) · 2026-10-22 (estado al inicio, §5, §6, §7 y nueva §13) · 2026-10-13 (entidad Pegasus SpA; §11.3: ledger viejo de PXRM) · 2026-10-08 (§11.3: controllers) · 2026-10-05 (§11.3 y entidad) | Próxima revisión: antes de aplicación sandbox CMF*

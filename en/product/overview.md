@@ -1,9 +1,13 @@
 # GreyValley in 3 minutes
 
-> Draft · 2026-10-05, updated 2026-10-13 and 2026-10-22 · Describes what exists today and promises no returns. It is not legal or financial advice.
+> Draft · 2026-10-05, updated 2026-10-13, 2026-10-22 and 2026-12-26 · Describes what exists today and promises no returns. It is not legal or financial advice.
 
 ## What it is
 GreyValley is an **open-source interface** to protocols deployed on Internet Computer. You operate with **your own wallet**: you sign every action and assets are controlled by public smart contracts, not by GreyValley. The core asset is **ckUSDC**, a digital dollar.
+
+> ⚠️ **Correction (2026-12-26).** GreyValley's code repository is private today. What is public is this
+> documentation, the contracts' interfaces and the module hashes of the deployed code (verifiable with
+> `dfx canister info`). "Open-source" describes the intention, not the current state.
 
 ## What you can do (the simplified app, `/app`)
 | Feature | What it does | How it works |
@@ -18,6 +22,12 @@ GreyValley is an **open-source interface** to protocols deployed on Internet Com
 | **Send and withdraw** | Move assets to another wallet or to Ethereum | ckETH and ckUSDC can be withdrawn to an EVM wallet |
 
 Before each signature there is a **plain-language summary** (what you authorize, what risks exist and who can change what).
+
+> **Update (2026-12-26).** The ICPSwap route has been paused since 2026-12-02 (ICPSwap went withdraw-only), so
+> swaps currently run only through GreyValley's pools. **Borrow** also accepts ICP as collateral. New in Portfolio:
+> **Other chains**, to bring in and send out BTC, SOL and ETH through DFINITY's minters. New in the corridor: deposit
+> USDC from Ethereum straight into a CLP/USD corridor position. **Send and withdraw:** besides ckETH and ckUSDC,
+> ckLINK and ckEURC can also be withdrawn to Ethereum, with the bridge fee.
 
 **Prices.** They come from the GreyValley oracle: Internet Computer's XRC for ICP, BTC and ETH; CoinGecko for LINK; mindicador.cl, with a fallback, for CLP and EUR. Every contract that uses a price (Lend and Borrow, GreyValley's pools, the CDP) checks the age of that asset's price and does not operate with one older than 25 minutes: it first asks the oracle for a new one. During this testing stage the oracle refreshes only every few hours and on demand from operations, to spend less (since 2026-10-19).
 

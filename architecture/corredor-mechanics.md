@@ -28,6 +28,12 @@ El Vault Exaltite (ckUSDC/ckUSDT/ckEURC) **ES el pool de liquidez del corredor**
 > corredor con Koywe hasta que el KYB esté aprobado y el flag prendido.
 > sCLP nativo (Pegasus SpA + Fintoc, §7) sigue siendo la única variante
 > bloqueada por CMF (no por código) — corre en sandbox.
+>
+> ⚠️ **Corrección (2026-12-26, verificado en cadena).** El flag `bridge` del backend es informativo: ningún
+> contrato lo consulta, y hoy marca `true`. Lo que mantiene apagado el corredor fiat es el canister `governance`, en
+> `Sandbox`: el motor `bridge` consulta `is_operational()`, que devuelve `false`. Nuevo desde octubre: depósito de
+> USDC desde Ethereum directo a una posición del corredor CLP/USD (solo el lado ckUSDC). Al 2026-12-26 el corredor
+> está vacío.
 
 ### Flujo de remesa (Chile → exterior) — código real deployado, apagado hasta que Koywe apruebe KYB
 
@@ -361,7 +367,7 @@ off-ramp, fuera de ICP) — GreyValley nunca toca ese tramo ni el CLP.
 |------------|--------|
 | `api_gateway` (webhook + registro institución) | ✅ **Deployado en mainnet**, `ua27v-4yaaa-aaaah-quyfa-cai` |
 | `settlement` (tracking de pagos) | ✅ **Deployado en mainnet**, `yknil-6yaaa-aaaah-quzja-cai` |
-| `bridge` (motor real del corredor) | ✅ **Deployado en mainnet**, `us4im-qiaaa-aaaah-quyga-cai` — feature flag `bridge=false` hoy |
+| `bridge` (motor real del corredor) | ✅ **Deployado en mainnet**, `us4im-qiaaa-aaaah-quyga-cai` — feature flag `bridge=false` hoy (⚠️ 2026-12-26: el flag es informativo; el motor lo detiene `governance`, `is_operational = false`) |
 | `liquidity_pool` (swap contra inventario real) | ✅ **Deployado en mainnet**, `uv5oy-5qaaa-aaaah-quygq-cai` |
 | `src/koywe_bridge/main.mo` (diseño original de 2026-08-02) | ❌ **No existe — nunca se construyó, ya no es el plan** |
 | Koywe registrado como `Institution` real | ❌ Pendiente — depende del KYB (§3 `INSTRUCCIONES_FOUNDER.md`) |

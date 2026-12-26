@@ -38,6 +38,10 @@ test with real money.
   collateral (minting enabled globally).
   ⚠️ Correction (2026-10-22, verified on-chain): vUSD minting is
   **switched off** (`vusdMint = false`); new vUSD cannot be minted today.
+  ⚠️ Correction (2026-12-26, verified on-chain): that flag gates nothing; the
+  CDP stayed open (only the founder used it). Since 2026-12-23 new collateral
+  is capped: ICP up to 200 ICP in total and **PXRM blocked**, so the PXRM test
+  suggested below can no longer be done.
 - **Simplified app** (`/app`, added 2026-10-22) — Swap and Convert (with a
   0.22% fee when the route goes through ICPSwap), Lend and Borrow (a ckUSDC
   credit pool against ckBTC or ckETH), Limit and Auto orders, and vaults.
@@ -156,6 +160,9 @@ known, incomplete, and don't add new signal:
   2026-09-04), but it's still switched off via feature flag (`bridge=false`)
   and has no partner (Koywe) registered — there's nothing to test there yet,
   not for lack of code but for lack of commercial KYB.
+  ⚠️ Correction (2026-12-26): the `bridge` flag is informational (it reads
+  `true` today); what keeps the fiat corridor off is the `governance`
+  canister, in `Sandbox` (`is_operational = false`).
 - Native fiat ramp (Koywe/partners — no confirmed KYB, honestly marked
   "pending" throughout the UI)
 - Services marketplace (it works, but it's not this round's focus — can be

@@ -81,6 +81,15 @@ In development: Koywe on/off-ramp bridge, sCLP corridor (pending CMF approval), 
 > - **Limit and Auto orders:** limit orders and recurring purchases through the `limit_orders` canister.
 >
 > Details: `product/overview.md`.
+>
+> ⚠️ **Correction (2026-12-26, verified on-chain).** The `vusdMint` and `bridge` flags above are informational: no
+> contract checks them. The CDP has stayed open (only the founder has used it); since 2026-12-23 new collateral is
+> capped (ICP up to 200 ICP in total, PXRM blocked) and there are no open CDPs. The fiat corridor is stopped by the
+> `governance` canister (`is_operational = false`); the backend flag now reads `bridge = true` and only changes labels.
+> The ICPSwap route, and its 0.22% fee, has been paused since 2026-12-02, when ICPSwap went withdraw-only. New since
+> October: deposits from Ethereum into the CLP/USD corridor (ckUSDC side), withdrawals to Ethereum through
+> `bridge_canister` (with a fee), BTC/SOL/ETH in and out through DFINITY's minters, and ICP as Lend collateral.
+> Details: `legal/regulatory.md` §13.1.
 
 ---
 

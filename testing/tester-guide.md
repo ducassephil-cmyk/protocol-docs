@@ -41,6 +41,10 @@ probar con plata real.
   colateral (mint habilitado globalmente).
   ⚠️ Corrección (2026-10-22, verificado en cadena): el mint de vUSD está
   **apagado** (`vusdMint = false`); hoy no se puede mintear vUSD nuevo.
+  ⚠️ Corrección (2026-12-26, verificado en cadena): ese flag no controla nada; el
+  CDP siguió abierto (solo lo usó el founder). Desde el 2026-12-23 el colateral
+  nuevo tiene topes: ICP hasta 200 ICP en total y **PXRM bloqueado**, así que la
+  prueba con PXRM sugerida más abajo ya no se puede hacer.
 - **App simplificada** (`/app`, agregado 2026-10-22) — Swap y Convertir (con
   una comisión de 0,22 % cuando la ruta pasa por ICPSwap), Prestar y Pedir
   (pool de crédito en ckUSDC contra ckBTC o ckETH), órdenes Límite y
@@ -160,6 +164,9 @@ conocidas, incompletas, y no aportan señal nueva:
   (`bridge=false`) y sin partner (Koywe) registrado — no hay nada que
   probar ahí todavía, no por falta de código sino por falta de KYB
   comercial.
+  ⚠️ Corrección (2026-12-26): el flag `bridge` es informativo (hoy marca
+  `true`); lo que mantiene apagado el corredor fiat es el canister
+  `governance`, en `Sandbox` (`is_operational = false`).
 - Rampa fiat nativa (Koywe/partners — sin KYB confirmado, honestamente
   marcado "pendiente" en toda la UI)
 - Marketplace de servicios (funciona, pero no es el foco de esta ronda —
@@ -215,6 +222,10 @@ test with real money.
   collateral (minting enabled globally).
   ⚠️ Correction (2026-10-22, verified on-chain): vUSD minting is
   **switched off** (`vusdMint = false`); new vUSD cannot be minted today.
+  ⚠️ Correction (2026-12-26, verified on-chain): that flag gates nothing; the
+  CDP stayed open (only the founder used it). Since 2026-12-23 new collateral
+  is capped: ICP up to 200 ICP in total and **PXRM blocked**, so the PXRM test
+  suggested below can no longer be done.
 - **Simplified app** (`/app`, added 2026-10-22) — Swap and Convert (with a
   0.22% fee when the route goes through ICPSwap), Lend and Borrow (a ckUSDC
   credit pool against ckBTC or ckETH), Limit and Auto orders, and vaults.
@@ -333,6 +344,9 @@ known, incomplete, and don't add new signal:
   2026-09-04), but it's still switched off via feature flag (`bridge=false`)
   and has no partner (Koywe) registered — there's nothing to test there yet,
   not for lack of code but for lack of commercial KYB.
+  ⚠️ Correction (2026-12-26): the `bridge` flag is informational (it reads
+  `true` today); what keeps the fiat corridor off is the `governance`
+  canister, in `Sandbox` (`is_operational = false`).
 - Native fiat ramp (Koywe/partners — no confirmed KYB, honestly marked
   "pending" throughout the UI)
 - Services marketplace (it works, but it's not this round's focus — can be

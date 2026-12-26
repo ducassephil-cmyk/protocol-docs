@@ -29,6 +29,11 @@ The Exaltite Vault (ckUSDC/ckUSDT/ckEURC) **IS the corredor's liquidity pool**. 
 > corredor with Koywe until KYB is approved and the flag is turned on.
 > Native sCLP (Pegasus SpA + Fintoc, §7) remains the only variant
 > blocked by CMF (not by code) — it runs in sandbox.
+>
+> ⚠️ **Correction (2026-12-26, verified on-chain).** The backend `bridge` flag is informational: no contract checks
+> it, and it reads `true` today. What keeps the fiat corridor off is the `governance` canister, in `Sandbox`: the
+> `bridge` engine calls `is_operational()`, which returns `false`. New since October: USDC deposits from Ethereum
+> straight into a CLP/USD corridor position (ckUSDC side only). As of 2026-12-26 the corridor is empty.
 
 ### Remittance flow (Chile → abroad) — real code deployed, switched off until Koywe approves KYB
 
@@ -369,7 +374,7 @@ or the CLP.
 |------------|--------|
 | `api_gateway` (webhook + institution registry) | ✅ **Deployed on mainnet**, `ua27v-4yaaa-aaaah-quyfa-cai` |
 | `settlement` (payment tracking) | ✅ **Deployed on mainnet**, `yknil-6yaaa-aaaah-quzja-cai` |
-| `bridge` (real corridor engine) | ✅ **Deployed on mainnet**, `us4im-qiaaa-aaaah-quyga-cai` — feature flag `bridge=false` today |
+| `bridge` (real corridor engine) | ✅ **Deployed on mainnet**, `us4im-qiaaa-aaaah-quyga-cai` — feature flag `bridge=false` today (⚠️ 2026-12-26: the flag is informational; the engine is stopped by `governance`, `is_operational = false`) |
 | `liquidity_pool` (swap against real inventory) | ✅ **Deployed on mainnet**, `uv5oy-5qaaa-aaaah-quygq-cai` |
 | `src/koywe_bridge/main.mo` (original 2026-08-02 design) | ❌ **Does not exist — never built, no longer the plan** |
 | Koywe registered as a real `Institution` | ❌ Pending — depends on KYB (§3 `INSTRUCCIONES_FOUNDER.md`) |
