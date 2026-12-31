@@ -627,13 +627,13 @@ All funds in the vault leave in a single transaction
 
 **Operational mitigants (not in code, in behavior):**
 
-| Measure | Status | Priority |
-|--------|--------|-----------|
-| Hardware wallet (Ledger) for the production dfx identity | ❌ Not confirmed | 🔴 IMMEDIATE |
-| Production dfx identity ≠ development dfx identity | ❌ To verify | 🔴 IMMEDIATE |
-| 2FA on all related services (GitHub, npm, CI/CD) | ❌ To verify | High |
-| Governance canister as a second controller of bridge_canister | ❌ Not deployed | High |
-| npm dependency audit of the build pipeline | ❌ Not done | Medium |
+| Measure | Priority |
+|--------|-----------|
+| Hardware wallet (Ledger) for the production dfx identity | 🔴 IMMEDIATE |
+| Production dfx identity ≠ development dfx identity | 🔴 IMMEDIATE |
+| 2FA on all related services (GitHub, npm, CI/CD) | High |
+| Governance canister as a second controller of bridge_canister | High |
+| npm dependency audit of the build pipeline | Medium |
 
 **The hardware wallet is the most impactful and easiest mitigant to implement.** A Ledger with the production identity means any `dfx canister install` requires physical approval on the device.
 

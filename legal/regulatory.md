@@ -627,13 +627,13 @@ Todos los fondos en vault salen en una transacción
 
 **Mitigantes operacionales (no en código, en comportamiento):**
 
-| Medida | Estado | Prioridad |
-|--------|--------|-----------|
-| Hardware wallet (Ledger) para la identidad dfx de producción | ❌ No confirmado | 🔴 INMEDIATA |
-| Identidad dfx de producción ≠ identidad dfx de desarrollo | ❌ Verificar | 🔴 INMEDIATA |
-| 2FA en todos los servicios relacionados (GitHub, npm, CI/CD) | ❌ Verificar | Alta |
-| Governance canister como segundo controller de bridge_canister | ❌ No deployado | Alta |
-| Auditoría de dependencias npm del build pipeline | ❌ No realizado | Media |
+| Medida | Prioridad |
+|--------|-----------|
+| Hardware wallet (Ledger) para la identidad dfx de producción | 🔴 INMEDIATA |
+| Identidad dfx de producción ≠ identidad dfx de desarrollo | 🔴 INMEDIATA |
+| 2FA en todos los servicios relacionados (GitHub, npm, CI/CD) | Alta |
+| Governance canister como segundo controller de bridge_canister | Alta |
+| Auditoría de dependencias npm del build pipeline | Media |
 
 **El hardware wallet es el mitigante más impactante y más fácil de implementar.** Un Ledger con la identidad de producción significa que cualquier `dfx canister install` requiere aprobación física en el dispositivo.
 
