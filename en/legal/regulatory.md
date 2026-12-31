@@ -25,6 +25,11 @@
 > `bridge_canister`, with a fee, are live. The fiat corridor is still off. **Correction:** the backend `bridge` and
 > `vusdMint` flags are informational; the fiat corridor is stopped by governance (`is_operational = false`) and the
 > CDP stayed open, with caps since 2026-12-23. See **§13.1**.
+>
+> ⚠️ **Correction (2026-12-30, checked in the code and on-chain).** The 2026-12-26 note above about the flags was
+> wrong: both are enforced. With `vusdMint = false`, `cdp.open_cdp` refuses to open a CDP, so **no new vUSD can be
+> minted**. With `bridge = false`, `api_gateway` `/v1/payments` answers 503; the corridor engine is also stopped by
+> `governance` (`is_operational = false`). Both flags read `false` today.
 
 ---
 
@@ -823,7 +828,7 @@ partner fees; and which AML/KYC process applies without a fiat partner doing it.
 | Ethereum | New: USDC deposits from Ethereum straight into a CLP/USD corridor position (ckUSDC side only, through DFINITY's minter), and withdrawals of ckUSDC, ckETH, ckLINK and ckEURC to Ethereum through `bridge_canister`, with a fee (the larger of 0.33% and a floor that covers gas). Tested with small amounts |
 | Other chains | New: bring in and send out BTC, SOL and ETH through DFINITY's minters; GreyValley is only the interface |
 | Fiat corridor and sCLP | Off; no fiat partner |
-| Backend flags | `bridge = true`, `vusdMint = false`. ⚠️ **Correction:** the rows "Fiat corridor and sCLP: off (`bridge = false`)" and "vUSD: mint off (`vusdMint = false`)" in the table above attributed the switch-off to those flags. Both are informational: no contract checks them. The fiat corridor is stopped by the `governance` canister (`is_operational = false`). The CDP stayed open and only the founder used it; since 2026-12-23 new collateral is capped (ICP up to 200 ICP in total, PXRM blocked; ckBTC and ckETH uncapped as of this date) and there are 0 open CDPs today |
+| Backend flags | `bridge = true`, `vusdMint = false`. ⚠️ **Correction:** the rows "Fiat corridor and sCLP: off (`bridge = false`)" and "vUSD: mint off (`vusdMint = false`)" in the table above attributed the switch-off to those flags. Both are informational: no contract checks them. The fiat corridor is stopped by the `governance` canister (`is_operational = false`). The CDP stayed open and only the founder used it; since 2026-12-23 new collateral is capped (ICP up to 200 ICP in total, PXRM blocked; ckBTC and ckETH uncapped as of this date) and there are 0 open CDPs today. ⚠️ **Correction (2026-12-30):** the two flags are not informational. `cdp.open_cdp` refuses to open a CDP while `vusdMint = false`, so no new vUSD can be minted, and `api_gateway` `/v1/payments` answers 503 while `bridge = false`. Both read `false` on 30 December. |
 | Communication | Site banner: "Beta pública: usa montos chicos. Los contratos aún no tienen auditoría externa." (public beta: use small amounts; the contracts have no external audit yet). Instagram account since October. No public launch announced |
 | Mobile app | iOS app in development, not distributed |
 | Control | Unchanged (see §11.3) |
@@ -845,4 +850,4 @@ whether a public-beta banner and social media already count as a public offering
 
 ---
 
-*GreyValley Regulatory Reference | Updated: 2026-12-26 (status at the top, §8, §11.3 and new §13.1) · 2026-10-22 (status at the top, §5, §6, §7 and new §13) · 2026-10-13 (Pegasus SpA entity; §11.3: old PXRM ledger) · 2026-10-08 (§11.3: controllers) · 2026-10-05 (§11.3 and entity) | Next review: before CMF sandbox application*
+*GreyValley Regulatory Reference | Updated: 2026-12-30 (correction about the `vusdMint` and `bridge` flags) · 2026-12-26 (status at the top, §8, §11.3 and new §13.1) · 2026-10-22 (status at the top, §5, §6, §7 and new §13) · 2026-10-13 (Pegasus SpA entity; §11.3: old PXRM ledger) · 2026-10-08 (§11.3: controllers) · 2026-10-05 (§11.3 and entity) | Next review: before CMF sandbox application*

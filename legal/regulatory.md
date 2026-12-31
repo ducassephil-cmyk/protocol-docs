@@ -24,6 +24,11 @@
 > `bridge_canister`, con comisión. El corredor fiat sigue apagado. **Corrección:** los flags `bridge` y `vusdMint` del
 > backend son informativos; el corredor fiat lo detiene la gobernanza (`is_operational = false`) y el CDP siguió
 > abierto, con topes desde el 2026-12-23. Ver **§13.1**.
+>
+> ⚠️ **Corrección (2026-12-30, verificado en el código y en cadena).** La nota del 2026-12-26 sobre los flags estaba
+> equivocada: los dos sí se exigen. Con `vusdMint = false`, `cdp.open_cdp` rechaza abrir un CDP, así que **no se puede
+> emitir vUSD nuevo**. Con `bridge = false`, `/v1/payments` de `api_gateway` responde 503; el motor del corredor está
+> además detenido por `governance` (`is_operational = false`). Hoy los dos flags marcan `false`.
 
 ---
 
@@ -823,7 +828,7 @@ de socios; y qué proceso AML/KYC corresponde sin un socio fiat que lo haga.
 | Ethereum | Nuevo: depósito de USDC desde Ethereum directo a una posición del corredor CLP/USD (solo el lado ckUSDC, con el minter de DFINITY), y retiros de ckUSDC, ckETH, ckLINK y ckEURC a Ethereum vía `bridge_canister`, con comisión (el mayor entre 0,33 % y un piso que cubre el gas). Probados con montos chicos |
 | Otras cadenas | Nuevo: traer y enviar BTC, SOL y ETH con los minters de DFINITY; GreyValley es solo la interfaz |
 | Corredor fiat y sCLP | Apagados; sin socio fiat |
-| Flags del backend | `bridge = true`, `vusdMint = false`. ⚠️ **Corrección:** las filas «Corredor fiat y sCLP: apagados (`bridge = false`)» y «vUSD: mint apagado (`vusdMint = false`)» de la tabla de arriba atribuían el apagado a esos flags. Los dos son informativos: ningún contrato los consulta. El corredor fiat lo detiene el canister `governance` (`is_operational = false`). El CDP siguió abierto y solo lo usó el founder; desde el 2026-12-23 el colateral nuevo tiene topes (ICP hasta 200 ICP en total, PXRM bloqueado; ckBTC y ckETH sin tope a esta fecha) y hoy hay 0 CDPs abiertos |
+| Flags del backend | `bridge = true`, `vusdMint = false`. ⚠️ **Corrección:** las filas «Corredor fiat y sCLP: apagados (`bridge = false`)» y «vUSD: mint apagado (`vusdMint = false`)» de la tabla de arriba atribuían el apagado a esos flags. Los dos son informativos: ningún contrato los consulta. El corredor fiat lo detiene el canister `governance` (`is_operational = false`). El CDP siguió abierto y solo lo usó el founder; desde el 2026-12-23 el colateral nuevo tiene topes (ICP hasta 200 ICP en total, PXRM bloqueado; ckBTC y ckETH sin tope a esta fecha) y hoy hay 0 CDPs abiertos. ⚠️ **Corrección (2026-12-30):** los dos flags no son informativos. `cdp.open_cdp` rechaza abrir un CDP con `vusdMint = false`, así que no se puede emitir vUSD nuevo, y `/v1/payments` de `api_gateway` responde 503 con `bridge = false`. El 30 de diciembre los dos marcan `false`. |
 | Comunicación | Banner en el sitio: «Beta pública: usa montos chicos. Los contratos aún no tienen auditoría externa.». Cuenta de Instagram desde octubre. Sin lanzamiento público anunciado |
 | App móvil | App iOS en desarrollo, no distribuida |
 | Control | Sin cambios (ver §11.3) |
@@ -845,4 +850,4 @@ pública y las redes sociales ya cuentan como oferta al público para Lend y el 
 
 ---
 
-*GreyValley Regulatory Reference | Actualizado: 2026-12-26 (estado al inicio, §8, §11.3 y nueva §13.1) · 2026-10-22 (estado al inicio, §5, §6, §7 y nueva §13) · 2026-10-13 (entidad Pegasus SpA; §11.3: ledger viejo de PXRM) · 2026-10-08 (§11.3: controllers) · 2026-10-05 (§11.3 y entidad) | Próxima revisión: antes de aplicación sandbox CMF*
+*GreyValley Regulatory Reference | Actualizado: 2026-12-30 (corrección sobre los flags `vusdMint` y `bridge`) · 2026-12-26 (estado al inicio, §8, §11.3 y nueva §13.1) · 2026-10-22 (estado al inicio, §5, §6, §7 y nueva §13) · 2026-10-13 (entidad Pegasus SpA; §11.3: ledger viejo de PXRM) · 2026-10-08 (§11.3: controllers) · 2026-10-05 (§11.3 y entidad) | Próxima revisión: antes de aplicación sandbox CMF*

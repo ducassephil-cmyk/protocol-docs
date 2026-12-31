@@ -45,6 +45,8 @@ probar con plata real.
   CDP siguió abierto (solo lo usó el founder). Desde el 2026-12-23 el colateral
   nuevo tiene topes: ICP hasta 200 ICP en total y **PXRM bloqueado**, así que la
   prueba con PXRM sugerida más abajo ya no se puede hacer.
+  ⚠️ Corrección (2026-12-30): la nota del 26-dic estaba equivocada: el flag sí se exige. Con
+  `vusdMint = false` no se puede abrir un CDP, así que hoy las pruebas de CDP de esta guía no se pueden hacer.
 - **App simplificada** (`/app`, agregado 2026-10-22) — Swap y Convertir (con
   una comisión de 0,22 % cuando la ruta pasa por ICPSwap), Prestar y Pedir
   (pool de crédito en ckUSDC contra ckBTC o ckETH), órdenes Límite y
@@ -167,6 +169,8 @@ conocidas, incompletas, y no aportan señal nueva:
   ⚠️ Corrección (2026-12-26): el flag `bridge` es informativo (hoy marca
   `true`); lo que mantiene apagado el corredor fiat es el canister
   `governance`, en `Sandbox` (`is_operational = false`).
+  ⚠️ Corrección (2026-12-30): el flag `bridge` sí se consulta (`/v1/payments` de `api_gateway` responde 503)
+  y hoy marca `false`; el motor del corredor lo detiene además `governance`.
 - Rampa fiat nativa (Koywe/partners — sin KYB confirmado, honestamente
   marcado "pendiente" en toda la UI)
 - Marketplace de servicios (funciona, pero no es el foco de esta ronda —
@@ -226,6 +230,8 @@ test with real money.
   CDP stayed open (only the founder used it). Since 2026-12-23 new collateral
   is capped: ICP up to 200 ICP in total and **PXRM blocked**, so the PXRM test
   suggested below can no longer be done.
+  ⚠️ Correction (2026-12-30): the 26-Dec note was wrong: the flag is enforced. With `vusdMint = false` no CDP
+  can be opened, so the CDP tests in this guide cannot be done today.
 - **Simplified app** (`/app`, added 2026-10-22) — Swap and Convert (with a
   0.22% fee when the route goes through ICPSwap), Lend and Borrow (a ckUSDC
   credit pool against ckBTC or ckETH), Limit and Auto orders, and vaults.
@@ -347,6 +353,8 @@ known, incomplete, and don't add new signal:
   ⚠️ Correction (2026-12-26): the `bridge` flag is informational (it reads
   `true` today); what keeps the fiat corridor off is the `governance`
   canister, in `Sandbox` (`is_operational = false`).
+  ⚠️ Correction (2026-12-30): the `bridge` flag is checked (`api_gateway` `/v1/payments` answers 503) and it
+  reads `false` today; the corridor engine is also stopped by `governance`.
 - Native fiat ramp (Koywe/partners — no confirmed KYB, honestly marked
   "pending" throughout the UI)
 - Services marketplace (it works, but it's not this round's focus — can be

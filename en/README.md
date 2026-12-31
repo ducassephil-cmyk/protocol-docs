@@ -90,6 +90,11 @@ In development: Koywe on/off-ramp bridge, sCLP corridor (pending CMF approval), 
 > October: deposits from Ethereum into the CLP/USD corridor (ckUSDC side), withdrawals to Ethereum through
 > `bridge_canister` (with a fee), BTC/SOL/ETH in and out through DFINITY's minters, and ICP as Lend collateral.
 > Details: `legal/regulatory.md` §13.1.
+>
+> ⚠️ **Correction (2026-12-30, checked in the code and on-chain).** The 2026-12-26 note above about the flags was
+> wrong: both are enforced. With `vusdMint = false`, `cdp.open_cdp` refuses to open a CDP, so **no new vUSD can be
+> minted**. With `bridge = false`, `api_gateway` `/v1/payments` answers 503; the corridor engine is also stopped by
+> `governance` (`is_operational = false`). Both flags read `false` today.
 
 ---
 
